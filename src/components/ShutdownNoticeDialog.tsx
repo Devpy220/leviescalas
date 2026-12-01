@@ -95,6 +95,14 @@ export function ShutdownNoticeDialog() {
           >
             {t("shutdownNotice.acknowledge")}
           </Button>
+          <a
+            href="https://wa.me/5518996344885"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full pt-1 text-center text-sm font-semibold text-muted-foreground underline underline-offset-4 hover:text-foreground"
+          >
+            {t("shutdownNotice.contact")}
+          </a>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -31,6 +31,15 @@ export function ShutdownScreen() {
           <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
             {t("shutdownNotice.endedMessage")}
           </p>
+
+          <a
+            href="https://wa.me/5518996344885"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block text-sm sm:text-base font-semibold text-foreground underline underline-offset-4 hover:text-destructive"
+          >
+            {t("shutdownNotice.contact")}
+          </a>
         </section>
       </main>
 
