@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -67,6 +68,9 @@ import ChooseApp from "./pages/ChooseApp";
 import AuthorizeMinor from "./pages/AuthorizeMinor";
 import { AgeGate } from "./components/AgeGate";
 import { WhatsAppConsentPrompt } from "./components/WhatsAppConsentPrompt";
+import { ShutdownNoticeDialog } from "./components/ShutdownNoticeDialog";
+import { ShutdownScreen } from "./components/ShutdownScreen";
+import { isShutdown } from "./lib/shutdown";
 
 const queryClient = new QueryClient();
 
@@ -76,23 +80,44 @@ const PageTracker = ({ children }: { children: React.ReactNode }) => {
 };
 
 // App component - main entry point
-const App = () => (
-  <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        
+const App = () => {
+  const [shutdown, setShutdown] = useState<boolean>(() => isShutdown());
+
+  useEffect(() => {
+    if (shutdown) return;
+    const timer = window.setInterval(() => {
+      if (isShutdown()) setShutdown(true);
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, [shutdown]);
+
+  if (shutdown) {
+    return (
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
         <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <PWAAutoInstaller />
-          <PWAUpdatePrompt />
-          <BrowserRouter>
-            <AuthRecoveryRedirect />
-            <PageTracker>
-              <AdminRedirect>
-                <AgeGate>
-                <WhatsAppConsentPrompt />
-                <Routes>
+          <ShutdownScreen />
+        </TooltipProvider>
+      </ThemeProvider>
+    );
+  }
+
+  return (
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
+            <ShutdownNoticeDialog />
+            <PWAAutoInstaller />
+            <PWAUpdatePrompt />
+            <BrowserRouter>
+              <AuthRecoveryRedirect />
+              <PageTracker>
+                <AdminRedirect>
+                  <AgeGate>
+                  <WhatsAppConsentPrompt />
+                  <Routes>
                   {/* Public marketing page */}
                   <Route path="/" element={<Landing />} />
                   
@@ -204,16 +229,16 @@ const App = () => (
 
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                   <Route path="*" element={<NotFound />} />
-                </Routes>
-                </AgeGate>
-              </AdminRedirect>
-            </PageTracker>
-          </BrowserRouter>
-        </TooltipProvider>
-        
-      </AuthProvider>
-    </QueryClientProvider>
-  </ThemeProvider>
-);
+                  </Routes>
+                  </AgeGate>
+                </AdminRedirect>
+              </PageTracker>
+            </BrowserRouter>
+          </TooltipProvider>
+        </AuthProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
+  );
+};
 
 export default App;

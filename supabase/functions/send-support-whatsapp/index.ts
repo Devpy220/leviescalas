@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { scheduleBatch } from "../_shared/whatsapp-queue.ts";
 import { buildSupportOnlyMessage, randomBetween } from "../_shared/messageVariants.ts";
 import { requireCronAuth } from "../_shared/cronAuth.ts";
+import { isShutdown, shutdownSkipResponse } from "../_shared/shutdown.ts";
 
 
 const corsHeaders = {
@@ -17,6 +18,7 @@ serve(async (req: Request): Promise<Response> => {
 
   const authFail = await requireCronAuth(req, corsHeaders);
   if (authFail) return authFail;
+  if (isShutdown()) return shutdownSkipResponse(corsHeaders);
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";

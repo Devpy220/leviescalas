@@ -655,5 +655,15 @@
     "morning": "Manhã",
     "night": "Noite",
     "sundayHint": "Domingo tem dois turnos: escolha qual bloquear."
+  },
+  "shutdownNotice": {
+    "badge": "Online até 21/12/2026",
+    "title": "Aviso importante",
+    "message": "O LEVI Escalas ficará online até 21/12/2026 e depois será descontinuado. Obrigado a todos os vocacionados e líderes.",
+    "submessage": "Até 21/12/2026, o aplicativo continua funcionando normalmente.",
+    "acknowledge": "Entendi / Fechar",
+    "endedBadge": "Serviço encerrado em 21/12/2026",
+    "endedTitle": "LEVI Escalas descontinuado",
+    "endedMessage": "O LEVI Escalas ficou online até 21/12/2026 e foi descontinuado. Obrigado a todos os vocacionados e líderes."
   }
 }

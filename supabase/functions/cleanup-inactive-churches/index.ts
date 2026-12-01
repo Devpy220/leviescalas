@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireCronAuth } from "../_shared/cronAuth.ts";
 import { sendUazapiText } from "../_shared/uazapi.ts";
+import { isShutdown, shutdownSkipResponse } from "../_shared/shutdown.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -253,6 +254,7 @@ serve(async (req) => {
 
   const authFail = await requireCronAuth(req, corsHeaders);
   if (authFail) return authFail;
+  if (isShutdown()) return shutdownSkipResponse(corsHeaders);
 
   try {
     const supabase = createClient(

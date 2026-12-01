@@ -7,6 +7,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { randomBetween } from "../_shared/messageVariants.ts";
 import { requireCronAuth } from "../_shared/cronAuth.ts";
+import { isShutdown, shutdownSkipResponse } from "../_shared/shutdown.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -97,6 +98,7 @@ serve(async (req: Request): Promise<Response> => {
 
   const authFail = await requireCronAuth(req, corsHeaders);
   if (authFail) return authFail;
+  if (isShutdown()) return shutdownSkipResponse(corsHeaders);
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;

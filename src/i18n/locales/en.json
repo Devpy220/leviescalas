@@ -655,5 +655,15 @@
     "morning": "Morning",
     "night": "Evening",
     "sundayHint": "Sunday has two shifts: choose which one to block."
+  },
+  "shutdownNotice": {
+    "badge": "Online until 21/12/2026",
+    "title": "Important notice",
+    "message": "LEVI Escalas will stay online until 21/12/2026 and will be discontinued afterward. Thank you to all servants and leaders.",
+    "submessage": "Until 21/12/2026, the app continues working normally.",
+    "acknowledge": "Got it / Close",
+    "endedBadge": "Service ended on 21/12/2026",
+    "endedTitle": "LEVI Escalas discontinued",
+    "endedMessage": "LEVI Escalas stayed online until 21/12/2026 and has been discontinued. Thank you to all servants and leaders."
   }
 }
